@@ -1,0 +1,34 @@
+{
+  "titulo": "Día 3 — Alguien está en el sótano",
+  "voces": {
+    "prota": { "ref": "animacion/voz-protagonista.wav", "texto": "Día 1. La temperatura ha caído a menos 50 grados. Si quieres sobrevivir, empieza a prepararte ahora mismo.", "color": "#ffd84a" },
+    "vecino": { "ref": "animacion/voz-vecino.wav", "texto": "¡Tengo que llegar al supermercado! Hace muchísimo frío, pero en mi casa no queda comida. ¡Necesito hacer algo ya!", "color": "#ff8a6b" },
+    "anciano": { "ref": "animacion/voz-anciano.wav", "texto": "Muchacho, he pasado muchos inviernos en esta casa. Cierra bien las puertas, empieza por la cocina y no tengas prisa.", "color": "#8fdcff" },
+    "sotano": { "ref": "animacion/voz-sotano.wav", "texto": "¡Por favor! ¡Ayudadme! Estoy aquí abajo y hace muchísimo frío.", "color": "#d9b8ff" }
+  },
+  "planos": [
+    { "id": "g1", "seg": 3.4 },
+    { "id": "g2", "quien": "prota", "estilo": "alarmed, tense, raising his voice", "texto": "¿Qué ha sido eso? ¿Hay alguien ahí abajo?" },
+    { "id": "g3", "quien": "anciano", "texto": "No deberíamos bajar. Algo ha pasado con las instalaciones del edificio." },
+    { "id": "g4", "quien": "vecino", "estilo": "agitated, out of breath, low masculine voice", "texto": "¡Espera! ¡Creo que sé lo que está pasando!" },
+    { "id": "h1", "seg": 2.2 },
+    { "id": "h2", "quien": "sotano", "filtro": "puerta", "texto": "¡Por favor! ¡Ayudadme!", "cola": 0.4 },
+    { "id": "h3", "quien": "prota", "estilo": "alarmed, urgent", "texto": "¡Hay alguien atrapado!" },
+    { "id": "h4", "quien": "anciano", "texto": "Primero tenemos que asegurarnos de que no hay peligro.", "une": true },
+    { "id": "h5", "quien": "anciano", "texto": "Puede haber cables, tuberías rotas o una fuga de gas." },
+    { "id": "i1", "quien": "prota", "texto": "Día 3. El frío está empezando a afectar a todo el edificio.", "une": true },
+    { "id": "i2", "quien": "prota", "texto": "Las tuberías pueden congelarse y romperse.", "une": true },
+    { "id": "i3", "quien": "prota", "texto": "Si ves agua saliendo de una tubería, no la ignores." },
+    { "id": "j1", "quien": "anciano", "texto": "Localiza la llave de paso del agua y aprende dónde se corta.", "une": true },
+    { "id": "j2", "quien": "anciano", "texto": "Si hay una fuga, cierra el suministro si puedes hacerlo con seguridad." },
+    { "id": "j3", "quien": "anciano", "texto": "Y nunca intentes descongelar una tubería con fuego." },
+    { "id": "k1", "quien": "vecino", "estilo": "agitated, desperate, low masculine voice", "texto": "¡No podemos dejar a esa persona ahí abajo!" },
+    { "id": "k2", "quien": "prota", "texto": "Tienes razón, pero tampoco podemos entrar sin saber qué hay." },
+    { "id": "k3", "quien": "anciano", "texto": "Llamaremos a emergencias. Si hay alguien atrapado, necesitan saberlo." , "une": true },
+    { "id": "k4", "quien": "anciano", "texto": "No vamos a convertirnos nosotros también en víctimas." },
+    { "id": "k5", "seg": 2.4 },
+    { "id": "l1", "seg": 4.4 },
+    { "id": "l2", "seg": 2.8 },
+    { "id": "l3", "seg": 2.2 }
+  ]
+}

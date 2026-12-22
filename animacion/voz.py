@@ -1,7 +1,7 @@
 """Locución con VoxCPM2 y las voces fijas de la serie (animacion/voz-*.wav, diseñadas por IA: no imitan a nadie), boca y tiempos.
 Uso: python animacion/voz.py <carpeta de VoxCPM2> <episodio-XX/planos.json> <carpeta de trabajo>"""
 import json,re,sys,os,unicodedata,difflib,numpy as np,soundfile as sf
-from scipy.signal import resample_poly
+from scipy.signal import resample_poly,butter,sosfilt
 modelo,EP,W=sys.argv[1:4];os.makedirs(W,exist_ok=True);FPS=30;SR=sr=48000
 G=json.load(open(EP));P=G['planos']
 VOCES=G.get('voces') or {'prota':{'ref':'animacion/voz-protagonista.wav','texto':'Día 1. La temperatura ha caído a menos 50 grados. Si quieres sobrevivir, empieza a prepararte ahora mismo.'}}
@@ -45,7 +45,9 @@ while i<len(P):
         m=n+len(x.split());k=len(a)
         if q is not g[-1]:
             c=int(ini[m]*sr);z=int(.14*sr);h=int(.01*sr);k=min(range(c-z,c+int(.04*sr),h),key=lambda o:(a[o:o+h*2]**2).sum())
-        voz[q['id']]=(a[k0:k],[max(0,t-k0/sr) for t in ini[n:m]]);n=m;k0=k
+        b=a[k0:k]
+        if q.get('filtro')=='puerta': b=sosfilt(butter(2,1100,fs=sr,output='sos'),b)*1.25  # se oye al otro lado de una puerta
+        voz[q['id']]=(b,[max(0,t-k0/sr) for t in ini[n:m]]);n=m;k0=k
 for k,e in G.get('efectos',{}).items(): locuta('efecto-'+k,e['texto'],e['quien'],e.get('estilo'))
 T=0;planos=[];subs=[];pista=[]
 for i,p in enumerate(P):
