@@ -1,0 +1,8 @@
+{
+  "protagonista": "a Spanish man about 30 years old, ordinary everyday looks, dark brown short slightly messy hair, short trimmed dark beard, brown eyes, natural skin with visible pores and small imperfections, cheeks and nose reddened by cold; wearing a thick plain black winter parka with no logos, dark trousers, black winter boots, charcoal grey knitted scarf, black insulated gloves when outdoors",
+  "estilo": "Photorealistic live-action footage, vertical 9:16, shot on a full-frame cinema camera with 35mm lens, natural available light, cold muted colour grade, subtle handheld movement, realistic physics, real snow and breath vapour. No text, no captions, no logos, no music.",
+  "negativo": "cartoon, anime, 3d render, videogame, CGI look, plastic skin, extra fingers, deformed hands, text, subtitles, watermark, logo, music, different face, clothes changing",
+  "voz": { "modelo": "elevenlabs/eleven-v4", "id": "", "idioma": "es", "instrucciones": "Hombre de unos 30 años, castellano de España, tono natural, serio y ligeramente preocupado, como quien lo está viviendo. Sin tono de locutor." },
+  "imagen": "openai/gpt-image-2",
+  "video": "alibaba/wan-v3.0-video"
+}

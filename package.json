@@ -1,0 +1,3 @@
+{ "name": "30-dias-a-menos-50", "private": true, "type": "module",
+  "scripts": { "generar": "node scripts/generar.mjs", "montar": "node scripts/montar.mjs" },
+  "dependencies": { "ai": "^7.1.17" } }
