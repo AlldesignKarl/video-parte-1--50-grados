@@ -1,0 +1,38 @@
+{
+  "titulo": "Día 2 — El primer error",
+  "voces": {
+    "prota": { "ref": "animacion/voz-protagonista.wav", "texto": "Día 1. La temperatura ha caído a menos 50 grados. Si quieres sobrevivir, empieza a prepararte ahora mismo.", "color": "#ffd84a" },
+    "vecino": { "ref": "animacion/voz-vecino.wav", "texto": "¡Tengo que llegar al supermercado! Hace muchísimo frío, pero en mi casa no queda comida. ¡Necesito hacer algo ya!", "color": "#ff8a6b" },
+    "anciano": { "ref": "animacion/voz-anciano.wav", "texto": "Muchacho, he pasado muchos inviernos en esta casa. Cierra bien las puertas, empieza por la cocina y no tengas prisa.", "color": "#8fdcff" }
+  },
+  "efectos": { "grito": { "quien": "vecino", "estilo": "shouting for help, low masculine voice", "texto": "¡Socorro! ¡Ayuda!" } },
+  "planos": [
+    { "id": "a1", "seg": 2.6 },
+    { "id": "a2", "quien": "prota", "estilo": "shouting loudly, urgent", "texto": "¡EH! ¡¿ADÓNDE VAS?! ¡VUELVE DENTRO!", "decir": "¡Eh! ¿Adónde vas? ¡Vuelve dentro!" },
+    { "id": "a3", "quien": "vecino", "estilo": "agitated, out of breath, low masculine voice", "texto": "¡Tengo que llegar al supermercado! ¡No queda comida!" },
+    { "id": "b1", "quien": "prota", "texto": "Día 2. Ya hay gente perdiendo la cabeza.", "une": true },
+    { "id": "b2", "quien": "prota", "texto": "Este hombre está cometiendo uno de los peores errores posibles: correr con este frío." },
+    { "id": "b3", "seg": 2.1 },
+    { "id": "b4", "quien": "prota", "estilo": "shouting loudly, alarmed", "texto": "¡Para! ¡No te esfuerces tanto!" },
+    { "id": "b5", "quien": "prota", "texto": "Con temperaturas extremas, el esfuerzo físico aumenta la producción de sudor", "une": true },
+    { "id": "b6", "quien": "prota", "texto": "y la respiración puede hacerte perder calor y humedad.", "une": true },
+    { "id": "b7", "quien": "prota", "texto": "Si te mojas, puedes enfriarte mucho más rápido." },
+    { "id": "c1", "seg": 1.7 },
+    { "id": "c2", "quien": "anciano", "texto": "Muchacho, si quieres sobrevivir a esto, deja de mirar la calle y empieza a mirar tu casa." },
+    { "id": "c3", "quien": "prota", "texto": "¿A qué se refiere?" },
+    { "id": "d1", "quien": "anciano", "texto": "Prepara una habitación pequeña,", "une": true },
+    { "id": "d2", "quien": "anciano", "texto": "cierra las puertas de las habitaciones que no utilices y evita las corrientes de aire." },
+    { "id": "d3", "quien": "anciano", "texto": "Y escucha bien:", "une": true },
+    { "id": "d4", "quien": "anciano", "texto": "nunca utilices una barbacoa, un generador o un hornillo de exterior dentro de casa." },
+    { "id": "d5", "quien": "anciano", "texto": "El monóxido de carbono puede matarte sin que te des cuenta." },
+    { "id": "e0", "seg": 1.7 },
+    { "id": "e1", "quien": "anciano", "texto": "Y otra cosa... no todos los vecinos van a estar preparados.", "une": true },
+    { "id": "e2", "quien": "anciano", "texto": "Hay personas mayores que viven solas." },
+    { "id": "e3", "quien": "anciano", "texto": "Comprueba que están bien, pero no te pongas en peligro saliendo sin necesidad." },
+    { "id": "e4", "quien": "prota", "texto": "Tiene razón. Sobrevivir no consiste solamente en salvarte tú." },
+    { "id": "f1", "seg": 2.6 },
+    { "id": "f2", "quien": "anciano", "vol": 0.7, "estilo": "whispering, frightened, very quiet", "texto": "No puede ser...", "une": true },
+    { "id": "f3", "quien": "anciano", "vol": 0.7, "estilo": "whispering, frightened, very quiet", "texto": "pensaba que todavía no había llegado." },
+    { "id": "f4", "seg": 2.3 }
+  ]
+}

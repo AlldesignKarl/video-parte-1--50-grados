@@ -1,13 +1,13 @@
-"""Locución con VoxCPM2 y la voz fija del protagonista (voz-protagonista.wav, diseñada por IA: no imita a nadie), boca y tiempos.
-Uso: python animacion/voz.py <carpeta de VoxCPM2> <carpeta de trabajo>"""
+"""Locución con VoxCPM2 y las voces fijas de la serie (animacion/voz-*.wav, diseñadas por IA: no imitan a nadie), boca y tiempos.
+Uso: python animacion/voz.py <carpeta de VoxCPM2> <episodio-XX/planos.json> <carpeta de trabajo>"""
 import json,re,sys,os,unicodedata,difflib,numpy as np,soundfile as sf
 from scipy.signal import resample_poly
-modelo,W=sys.argv[1:3];os.makedirs(W,exist_ok=True);FPS=30;SR=sr=48000
-REF='animacion/voz-protagonista.wav';REFT='Día 1. La temperatura ha caído a menos 50 grados. Si quieres sobrevivir, empieza a prepararte ahora mismo.'
-P=json.load(open('episodio-01/planos.json'))['planos']
+modelo,EP,W=sys.argv[1:4];os.makedirs(W,exist_ok=True);FPS=30;SR=sr=48000
+G=json.load(open(EP));P=G['planos']
+VOCES=G.get('voces') or {'prota':{'ref':'animacion/voz-protagonista.wav','texto':'Día 1. La temperatura ha caído a menos 50 grados. Si quieres sobrevivir, empieza a prepararte ahora mismo.'}}
 nor=lambda s:re.sub('[^a-z0-9]','',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode())
 M=A=None
-def locuta(clave,x):
+def locuta(clave,x,quien='prota',estilo=None):
     """Hasta 4 tomas; se queda la que el transcriptor entiende mejor. Devuelve audio y [inicio,fin] de cada palabra."""
     global M,A
     f=f'{W}/{clave}'
@@ -18,12 +18,12 @@ def locuta(clave,x):
         from voxcpm import VoxCPM
         from faster_whisper import WhisperModel
         torch.set_num_threads(4);M=VoxCPM.from_pretrained(modelo,load_denoiser=False,optimize=False);A=WhisperModel('small',device='cpu',compute_type='int8')
-    ref=[nor(w) for w in x.split()];mejor=None
+    V=VOCES[quien];ref=[nor(w) for w in x.split()];mejor=None
     for i in range(4):
-        torch.manual_seed(100+i);a=np.asarray(M.generate(text=x,reference_wav_path=REF,prompt_wav_path=REF,prompt_text=REFT,cfg_value=2.0,inference_timesteps=10),dtype=np.float32)
+        torch.manual_seed(100+i);a=np.asarray(M.generate(text=f'({estilo}){x}' if estilo else x,reference_wav_path=V['ref'],cfg_value=2.0,inference_timesteps=10,**({} if estilo else dict(prompt_wav_path=V['ref'],prompt_text=V['texto']))),dtype=np.float32)
         k=np.where(np.abs(a)>.02*np.abs(a).max())[0];a=a[max(0,k[0]-int(.03*sr)):k[-1]+int(.08*sr)]
         s,_=A.transcribe(resample_poly(a,1,3).astype('float32'),language='es',word_timestamps=True,beam_size=3);w=[y for z in s for y in z.words];h=[nor(y.word) for y in w]
-        sm=difflib.SequenceMatcher(None,ref,h,autojunk=False);ok=sm.ratio();ritmo=len(x)/(len(a)/sr);nota=ok-(.2 if not 11<ritmo<21 else 0)
+        sm=difflib.SequenceMatcher(None,ref,h,autojunk=False);ok=sm.ratio();ritmo=len(x)/(len(a)/sr);nota=ok-(.2 if not (9 if quien!='prota' or estilo else 11)<ritmo<21 else 0)
         if not mejor or nota>mejor[0]:
             t=[None]*len(ref)
             for m in sm.get_matching_blocks():
@@ -37,11 +37,16 @@ voz={};i=0
 while i<len(P):
     p=P[i]
     if not p.get('texto'): i+=1;continue
-    # una frase repartida en dos planos se locuta entera y se corta en el hueco entre palabras
-    if p['texto'][-1] not in '.:' and i+1<len(P):
-        q=P[i+1];n=len(p['texto'].split());a,ini=locuta(p['id']+q['id'],p['texto']+' '+q['texto']);c=int(ini[n]*sr);z=int(.14*sr);h=int(.01*sr)
-        k=min(range(c-z,c+int(.04*sr),h),key=lambda o:(a[o:o+h*2]**2).sum());voz[p['id']]=(a[:k],ini[:n]);voz[q['id']]=(a[k:],[max(0,t-k/sr) for t in ini[n:]]);i+=2
-    else: voz[p['id']]=locuta(p['id'],p['texto']);i+=1
+    # una frase repartida en varios planos ("une", o sin punto final) se locuta entera y se corta en el hueco entre palabras
+    g=[p];i+=1
+    while (g[-1].get('une') or g[-1]['texto'][-1] not in '.:?!') and i<len(P): g.append(P[i]);i+=1
+    dice=[q.get('decir',q['texto']) for q in g];a,ini=locuta(''.join(q['id'] for q in g),' '.join(dice),p.get('quien','prota'),p.get('estilo'));a=a*p.get('vol',1);n=k0=0
+    for q,x in zip(g,dice):
+        m=n+len(x.split());k=len(a)
+        if q is not g[-1]:
+            c=int(ini[m]*sr);z=int(.14*sr);h=int(.01*sr);k=min(range(c-z,c+int(.04*sr),h),key=lambda o:(a[o:o+h*2]**2).sum())
+        voz[q['id']]=(a[k0:k],[max(0,t-k0/sr) for t in ini[n:m]]);n=m;k0=k
+for k,e in G.get('efectos',{}).items(): locuta('efecto-'+k,e['texto'],e['quien'],e.get('estilo'))
 T=0;planos=[];subs=[];pista=[]
 for i,p in enumerate(P):
     ult=i==len(P)-1;q=dict(id=p['id'],T=round(T,4),off=.12)
@@ -49,10 +54,10 @@ for i,p in enumerate(P):
         a,ini=voz[p['id']];dur=len(a)/sr;t0=T+q['off'];ini=[max(0,t-.04) for t in ini];ws=p['texto'].split()
         pal=[dict(t=w,a=t0+(ini[j] if j else 0),b=t0+(ini[j+1] if j+1<len(ws) else dur)) for j,w in enumerate(ws)];g=[];gs=[]
         for w in pal:
-            if g and (sum(len(y['t'])+1 for y in g)+len(w['t'])>20 or g[-1]['t'][-1] in '.:' or g[-1]['t'][-1]==',' and len(g)>1): gs.append(g);g=[]
+            if g and (sum(len(y['t'])+1 for y in g)+len(w['t'])>20 or g[-1]['t'][-1] in '.:?!' or g[-1]['t'][-1]==',' and len(g)>1): gs.append(g);g=[]
             g.append(w)
         subs+=[(p['id'],g) for g in gs+[g]]
-        q['voz']=dur;q['d']=q['off']+dur+(.06 if p['texto'][-1] not in '.:' else .18)+p.get('cola',0)
+        q['voz']=dur;q['d']=q['off']+dur+(.06 if p.get('une') or p['texto'][-1] not in '.:?!' else .18)+p.get('cola',0)
         h=sr//FPS;env=[]
         for k in range(int(dur*FPS)+1):
             s=a[k*h:k*h+h*2]
@@ -64,9 +69,9 @@ for i,p in enumerate(P):
     q['d']=round(q['d']*FPS)/FPS
     if ult: q['dv']=q['d'];q['fin']=4.0;q['d']+=4.0
     planos.append(q);T=round(T+q['d'],4)
-S=[]
+S=[];FINP={q['id']:q['T']+q['d'] for q in planos};COL={p['id']:VOCES[p.get('quien','prota')].get('color') for p in P}
 for i,(k,g) in enumerate(subs):
-    b=g[-1]['b'];nx=subs[i+1][1][0]['a'] if i+1<len(subs) else 1e9;S.append(dict(a=g[0]['a'],b=nx if nx-b<.35 else b+.12,w=g,id=k))
+    b=g[-1]['b'];nx=subs[i+1][1][0]['a'] if i+1<len(subs) else 1e9;S.append(dict(a=g[0]['a'],b=min(FINP[k],nx if nx-b<.35 else b+.12),w=g,id=k,**({'col':COL[k]} if COL.get(k) else {})))
 json.dump(dict(fps=FPS,total=T,planos=planos,subs=S),open(f'{W}/tl.json','w'),ensure_ascii=False)
 out=np.zeros(int((T+1)*SR))
 for t,a in pista: k=int(t*SR);out[k:k+len(a)]+=a
