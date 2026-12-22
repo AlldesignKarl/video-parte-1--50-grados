@@ -8,12 +8,12 @@ Serie animada vertical. Episodio 1: `episodio-01/dia-1.mp4`.
 
 ## Volver a generar el episodio
 
-Necesita Python con `supertonic faster-whisper numpy scipy soundfile`, ffmpeg, Playwright, la fuente Inter y una
-copia de Supertone/supertonic-3 (Hugging Face). La voz fija del protagonista es `M1`.
+Necesita Python con `voxcpm faster-whisper scipy soundfile`, ffmpeg, Playwright, la fuente Inter y una copia de
+openbmb/VoxCPM2 (Hugging Face, licencia Apache 2.0). La voz fija del protagonista es `animacion/voz-protagonista.wav`:
+está diseñada por IA a partir de una descripción y no imita a nadie. Hay que usarla en todos los episodios.
 
-    python animacion/voz.py supertonic-3 work/ep01
+    python animacion/voz.py VoxCPM2 work/ep01
     python animacion/sonido.py work/ep01
     node animacion/render.mjs work/ep01 episodio-01/dia-1.mp4
 
-La licencia de la voz (OpenRAIL-M) permite usarla, pero pide indicar que está generada por ordenador: hay que
-ponerlo en la descripción al publicar.
+Al publicar, conviene indicar en la descripción que la voz está generada con IA.

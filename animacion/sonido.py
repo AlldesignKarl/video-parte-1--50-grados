@@ -72,7 +72,7 @@ f=P['5c']['T']+P['5c']['dv'];pon(golpe(45,.4),f+.35,1.0);pon(golpe(45,.4),f+1.1,
 for i in range(30): pon(clic(3200),f+1.6+i*.025,.12)
 voz,_=sf.read(f'{W}/voz.wav');voz=np.pad(voz,(0,max(0,N-len(voz))))[:N]
 voz=sosfilt(butter(2,85,'high',fs=SR,output='sos'),voz);# ecualización: menos caja (250-600 Hz) y más claridad y aire; sin graves añadidos, para que suene cercana y abierta
-F=np.fft.rfft(voz);fq=np.fft.rfftfreq(len(voz),1/SR);F*=10**(np.interp(np.log10(fq+1),np.log10([1,90,160,300,550,1000,1800,3000,5000,8000,13000,24000]),[0,0,-1.5,-4.5,-4,-.5,2.5,5.5,6.5,7,6,0])/20);voz=np.fft.irfft(F,len(voz))
+F=np.fft.rfft(voz);fq=np.fft.rfftfreq(len(voz),1/SR);F*=10**(np.interp(np.log10(fq+1),np.log10([1,90,160,300,550,1000,1800,3000,5000,8000,13000,24000]),[0,0,.5,-2,-2,0,.8,2,2,1,1,0])/20);voz=np.fft.irfft(F,len(voz))
 # suaviza las eses para que no silben
 s_=bp(voz,5500,10000);es=np.sqrt(lp(s_**2,40,1).clip(1e-12));um=np.percentile(es[es>1e-4],93);voz-=s_*(1-np.minimum(1,um/np.maximum(es,1e-9)))*.7
 v2=np.sqrt(lp(voz**2,12,1).clip(1e-9));voz*=np.minimum(1,(.10/v2))**.35;voz/=np.percentile(np.abs(voz),99.95);voz=np.clip(voz,-1,1)
