@@ -71,9 +71,13 @@ a=P['5a']['T'];n=N-len_(a);m=np.arange(n)/SR;s=(np.sin(2*np.pi*55*m)+.7*np.sin(2
 f=P['5c']['T']+P['5c']['dv'];pon(golpe(45,.4),f+.35,1.0);pon(golpe(45,.4),f+1.1,.8)
 for i in range(30): pon(clic(3200),f+1.6+i*.025,.12)
 voz,_=sf.read(f'{W}/voz.wav');voz=np.pad(voz,(0,max(0,N-len(voz))))[:N]
-voz=sosfilt(butter(2,85,'high',fs=SR,output='sos'),voz);voz=voz+.30*bp(voz,120,260)+.16*bp(voz,2500,5500);voz/=np.abs(voz).max()
+voz=sosfilt(butter(2,85,'high',fs=SR,output='sos'),voz);# ecualización: menos caja (250-600 Hz) y más claridad y aire; sin graves añadidos, para que suene cercana y abierta
+F=np.fft.rfft(voz);fq=np.fft.rfftfreq(len(voz),1/SR);F*=10**(np.interp(np.log10(fq+1),np.log10([1,90,160,300,550,1000,1800,3000,5000,8000,13000,24000]),[0,0,-1.5,-4.5,-4,-.5,2.5,5.5,6.5,7,6,0])/20);voz=np.fft.irfft(F,len(voz))
+# suaviza las eses para que no silben
+s_=bp(voz,5500,10000);es=np.sqrt(lp(s_**2,40,1).clip(1e-12));um=np.percentile(es[es>1e-4],93);voz-=s_*(1-np.minimum(1,um/np.maximum(es,1e-9)))*.7
+v2=np.sqrt(lp(voz**2,12,1).clip(1e-9));voz*=np.minimum(1,(.10/v2))**.35;voz/=np.percentile(np.abs(voz),99.95);voz=np.clip(voz,-1,1)
 # la mezcla baja cuando habla
-e=lp(np.abs(voz),5);e=np.clip(e/np.percentile(e,90),0,1);mix*=(1-.48*e)[:,None]
+e=lp(np.abs(voz),5);e=np.clip(e/np.percentile(e,90),0,1);mix*=(1-.68*e)[:,None]
 final=mix+voz[:,None]*.82;q=len_(.9);final[-q:]*=np.linspace(1,0,q)[:,None]
 final=np.tanh(final*.95);sf.write(f'{W}/mezcla.wav',final,SR)
 i=np.abs(voz)>.05;print('voz rms',round(float(np.sqrt((voz[i]**2).mean())*.82),3),'fondo rms durante voz',round(float(np.sqrt((mix[i]**2).mean())),3),'pico',round(float(np.abs(final).max()),2))
