@@ -1,0 +1,34 @@
+{
+  "titulo": "Día 4 — La mujer del sótano",
+  "voces": {
+    "prota": {"ref": "animacion/voz-protagonista.wav", "texto": "Día 1. La temperatura ha caído a menos 50 grados. Si quieres sobrevivir, empieza a prepararte ahora mismo.", "color": "#ffd84a"},
+    "vecino": {"ref": "animacion/voz-vecino.wav", "texto": "¡Tengo que llegar al supermercado! Hace muchísimo frío, pero en mi casa no queda comida. ¡Necesito hacer algo ya!", "color": "#ff8a6b"},
+    "anciano": {"ref": "animacion/voz-anciano.wav", "texto": "Muchacho, he pasado muchos inviernos en esta casa. Cierra bien las puertas, empieza por la cocina y no tengas prisa.", "color": "#8fdcff"},
+    "vega": {"ref": "animacion/voz-vega.wav", "texto": "¡Por favor! ¡Ayudadme! Estoy aquí abajo y hace muchísimo frío.", "color": "#d9b8ff"}
+  },
+  "planos": [
+    {"id": "m1", "seg": 3.6},
+    {"id": "m2", "quien": "prota", "estilo": "shouting, alarmed, urgent", "texto": "¡Se está abriendo! ¡Todos atrás!"},
+    {"id": "m3", "seg": 2.2},
+    {"id": "m4", "cola": 0.4, "quien": "vega", "estilo": "weak, exhausted, shivering", "texto": "Por favor... tengo mucho frío."},
+    {"id": "m5", "quien": "prota", "estilo": "urgent, giving orders", "texto": "¡Rápido, a mi casa! ¡Necesita calor!"},
+    {"id": "n1", "quien": "prota", "texto": "Día 4. La hemos sacado, pero está empapada y no para de temblar.", "une": true},
+    {"id": "n2", "cola": 0.4, "quien": "prota", "texto": "Puede ser hipotermia, y puede matar."},
+    {"id": "o1", "quien": "anciano", "texto": "Fuera la ropa mojada, y mantas secas.", "une": true},
+    {"id": "o2", "quien": "anciano", "texto": "Y calienta primero el pecho, no las manos."},
+    {"id": "o3", "quien": "prota", "texto": "Nada de alcohol, y nada de frotarle los brazos.", "une": true},
+    {"id": "o4", "quien": "prota", "texto": "Una bebida caliente y dulce, solo si está despierta y puede tragar."},
+    {"id": "o5", "quien": "anciano", "texto": "Y ojo: si deja de temblar y se duerme, está empeorando."},
+    {"id": "p1", "quien": "vecino", "estilo": "agitated, desperate, low masculine voice", "texto": "¡Emergencias no contesta! ¡No hay cobertura!"},
+    {"id": "p2", "quien": "anciano", "texto": "Sigue intentándolo. Esa llamada puede usar la red de cualquier compañía."},
+    {"id": "q1", "quien": "vega", "texto": "Soy Vega, la del quinto. Bajé a cerrar el agua...", "une": true},
+    {"id": "q2", "quien": "vega", "texto": "y alguien cerró la puerta por fuera."},
+    {"id": "q3", "quien": "prota", "estilo": "serious, suspicious, tense", "texto": "Espera. Tú dijiste que sabías lo que estaba pasando."},
+    {"id": "q4", "cola": 0.3, "quien": "vecino", "estilo": "agitated, guilty, low masculine voice", "texto": "¡Fui yo! ¡Cerré la puerta, pero no sabía que había alguien dentro!"},
+    {"id": "q4b", "quien": "prota", "texto": "Antes de cerrar una puerta, comprueba siempre que no queda nadie."},
+    {"id": "q5", "quien": "vega", "texto": "No lo entendéis...", "une": true},
+    {"id": "q6", "cola": 0.6, "quien": "vega", "texto": "yo no estaba sola ahí abajo."},
+    {"id": "r1", "seg": 3.2},
+    {"id": "r2", "seg": 3.2}
+  ]
+}

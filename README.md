@@ -22,10 +22,10 @@ Día 2 (guion en `episodio-02/planos.json`, dibujo en `animacion/escenas2.js`, s
     python animacion/sonido2.py work/ep02
     node animacion/render.mjs work/ep02 episodio-02/dia-2.mp4
 
-Día 3 (`episodio-03/planos.json`, `animacion/escenas3.js`, `animacion/sonido3.py`): igual, cambiando el número. La música y
-los efectos con eco que comparten los días 2 y 3 están en `animacion/suspense.py`.
+Días 3 y 4 (`episodio-0N/planos.json`, `animacion/escenasN.js`, `animacion/sonidoN.py`): igual, cambiando el número. La música y
+los efectos con eco que comparten desde el día 2 están en `animacion/suspense.py`.
 
 Reparto fijo: los colores y rasgos de cada personaje están en `REPARTO` (`animacion/base.js`) y sus voces en
-`animacion/voz-protagonista.wav`, `voz-vecino.wav`, `voz-anciano.wav` y `voz-sotano.wav`.
+`animacion/voz-protagonista.wav`, `voz-vecino.wav`, `voz-anciano.wav` y `voz-vega.wav` (en el día 3, tras la puerta, `voz-sotano.wav`).
 
 Al publicar, conviene indicar en la descripción que la voz está generada con IA.
