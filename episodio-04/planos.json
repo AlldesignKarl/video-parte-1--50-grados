@@ -4,7 +4,7 @@
     "prota": {"ref": "animacion/voz-protagonista.wav", "texto": "Día 1. La temperatura ha caído a menos 50 grados. Si quieres sobrevivir, empieza a prepararte ahora mismo.", "color": "#ffd84a"},
     "vecino": {"ref": "animacion/voz-vecino.wav", "texto": "¡Tengo que llegar al supermercado! Hace muchísimo frío, pero en mi casa no queda comida. ¡Necesito hacer algo ya!", "color": "#ff8a6b"},
     "anciano": {"ref": "animacion/voz-anciano.wav", "texto": "Muchacho, he pasado muchos inviernos en esta casa. Cierra bien las puertas, empieza por la cocina y no tengas prisa.", "color": "#8fdcff"},
-    "vega": {"ref": "animacion/voz-vega.wav", "texto": "¡Por favor! ¡Ayudadme! Estoy aquí abajo y hace muchísimo frío.", "color": "#d9b8ff"}
+    "vega": {"ref": "animacion/voz-vega.wav", "texto": "Hacía muchísimo frío, estaba sola y la puerta no se abría. Gracias por sacarme de ahí.", "color": "#d9b8ff"}
   },
   "planos": [
     {"id": "m1", "seg": 3.6},
